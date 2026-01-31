@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # 🤖 AI Chatbot System
 
 A modern and advanced AI chatbot system. Flask backend + React frontend + OpenAI API.
@@ -19,7 +18,6 @@ A modern and advanced AI chatbot system. Flask backend + React frontend + OpenAI
 - ⚡ **Fast and Performant** - Optimized build with Vite
 - 🎨 **Gradient Design** - Modern and attractive visual effects
 - 🔄 **Session Management** - Multi-user support
-- 🧪 **Demo Mode** - Test the UI without an API key (Configurable via .env)
 
 ## 📦 Installation
 
@@ -42,7 +40,7 @@ A modern and advanced AI chatbot system. Flask backend + React frontend + OpenAI
    python -m venv venv
    
    # Windows
-   venv\Scripts\activate
+   .\venv\Scripts\activate
    
    # Linux/Mac
    source venv/bin/activate
@@ -55,10 +53,8 @@ A modern and advanced AI chatbot system. Flask backend + React frontend + OpenAI
 
 4. **Set up environment variables:**
    ```bash
-   # Copy .env.example to .env
-   cp .env.example .env
-   
-   # Edit .env file and add your API key
+   # Copy .env.example to .env and edit:
+   # OPENAI_API_KEY=sk-...
    ```
 
 5. **Start the backend:**
@@ -94,12 +90,11 @@ A modern and advanced AI chatbot system. Flask backend + React frontend + OpenAI
 In backend `.env` file:
 ```env
 OPENAI_API_KEY=sk-your-api-key-here
-DEMO_MODE=False
 ```
 
 ### Method 2: Via UI
 
-1. Open the application
+1. Open the application: `http://localhost:3030`
 2. Click the ⚙️ (Settings) button in the top right corner
 3. Enter your OpenAI API key
 4. Start chatting!
@@ -151,7 +146,7 @@ DEMO_MODE=False
 ### Backend
 - **Flask 3.0.0** - Python web framework
 - **Flask-CORS** - Cross-origin resource sharing
-- **OpenAI API 1.3.0** - GPT model integration
+- **OpenAI API v1.x** - Modern GPT model integration
 - **python-dotenv** - Environment variable management
 - **Gunicorn** - Production WSGI server
 
@@ -191,120 +186,11 @@ ai-chatbot/
 │   ├── package.json           # Node dependencies
 │   ├── vite.config.js         # Vite configuration
 │   ├── tailwind.config.js     # Tailwind configuration
-│   └── postcss.config.js      # PostCSS configuration
+│   ├── postcss.config.js      # PostCSS configuration
 └── README.md                  # This file
 ```
 
-## 🔌 API Endpoints
-
-### POST `/api/chat`
-Send message and get AI response
-
-**Request Body:**
-```json
-{
-  "message": "Hello, how are you?",
-  "session_id": "session_abc123",
-  "api_key": "sk-...",
-  "use_history": true
-}
-```
-
-**Response:**
-```json
-{
-  "success": true,
-  "message": "I'm doing well, thank you! How can I help you?",
-  "timestamp": 1234567890,
-  "session_id": "session_abc123",
-  "tokens_used": 45
-}
-```
-
-### GET `/api/history/<session_id>`
-Get conversation history
-
-**Response:**
-```json
-{
-  "success": true,
-  "history": [
-    {"role": "user", "content": "Hello"},
-    {"role": "assistant", "content": "Hello! How can I help you?"}
-  ],
-  "session_id": "session_abc123"
-}
-```
-
-### POST `/api/clear/<session_id>`
-Clear conversation history
-
-**Response:**
-```json
-{
-  "success": true,
-  "message": "Conversation history cleared",
-  "session_id": "session_abc123"
-}
-```
-
-### POST `/api/dataset`
-Upload custom dataset
-
-**Request Body:**
-```json
-{
-  "dataset": "{\"topic\": \"artificial intelligence\", \"info\": \"...\"}",
-  "session_id": "session_abc123"
-}
-```
-
-**Response:**
-```json
-{
-  "success": true,
-  "message": "Dataset uploaded successfully",
-  "session_id": "session_abc123"
-}
-```
-
-### GET `/health`
-Backend health check
-
-**Response:**
-```json
-{
-  "status": "healthy",
-  "message": "AI Chatbot System is running"
-}
-```
-
-## 🚀 Production Deployment
-
-### Backend (with Gunicorn)
-
-```bash
-cd backend
-gunicorn -w 4 -b 0.0.0.0:5000 app:app
-```
-
-### Frontend (Build)
-
-```bash
-cd frontend
-npm run build
-# The dist/ folder will be created, host this folder on your web server
-```
-
-## 🧪 Demo Mode
-
-If you don't have an OpenAI API key or quota, you can enable Demo Mode in the backend `.env` file:
-```env
-DEMO_MODE=True
-```
-This will return mock responses and let you test the interface and Dataset Management features.
-
-## 🔒 Security Notes
+##  Security Notes
 
 - ⚠️ Never commit API keys to public repositories
 - 🔐 Keep the `.env` file secure in production
@@ -313,25 +199,18 @@ This will return mock responses and let you test the interface and Dataset Manag
 
 ## 🐛 Troubleshooting
 
-### Backend won't start
+### Port Conflict
+If port `3030` is in use, you can change it in `frontend/vite.config.js`.
+
+### Backend issues
+Make sure you are using the virtual environment and have installed the latest dependencies:
 ```bash
-# Port might be in use, try a different port
-python app.py --port 5001
+pip install --upgrade openai httpx
 ```
-
-### Frontend can't connect to API
-- Make sure backend is running (`http://localhost:5000/health`)
-- Check CORS settings
-- Verify proxy settings in `vite.config.js`
-
-### OpenAI API error
-- Ensure your API key is valid
-- Check that you have credits in your OpenAI account
-- You might have hit rate limits, wait and try again
 
 ## 📝 License
 
-This project is licensed under the MIT License.
+This project is open source and available for personal use.
 
 ## 🤝 Contributing
 
@@ -348,6 +227,3 @@ Feel free to open an issue for any questions.
 ---
 
 **⭐ Don't forget to star if you like it!**
-=======
-# ai-chatbot
->>>>>>> f34097152bc6ff1acc331f1b79d42e47640ea66a
