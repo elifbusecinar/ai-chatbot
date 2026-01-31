@@ -11,4 +11,3 @@ class Config:
     TEMPERATURE = float(os.getenv('TEMPERATURE', 0.7))
     CORS_ORIGINS = os.getenv('CORS_ORIGINS', '*').split(',')
     DATASET_PATH = os.getenv('DATASET_PATH', 'data/custom_dataset.json')
-    DEMO_MODE = os.getenv('DEMO_MODE', 'False').lower() == 'true'

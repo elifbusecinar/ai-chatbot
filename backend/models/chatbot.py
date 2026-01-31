@@ -23,27 +23,7 @@ class Chatbot:
         })
     
     def get_response(self, user_message, use_history=True):
-        """Get response from OpenAI API or Mock in Demo Mode"""
-        # Demo Mode check
-        if Config.DEMO_MODE:
-            import time
-            mock_response = f"Demo Modu Aktif! Mesajınızı aldım: '{user_message}'"
-            if self.custom_context:
-                mock_response += f"\n\nNot: Özel veri setinizdeki bilgileri biliyorum: {self.custom_context[:50]}..."
-            
-            # Simulate a small delay for realism
-            time.sleep(0.5)
-            
-            # Add to history
-            self.add_message("user", user_message)
-            self.add_message("assistant", mock_response)
-            
-            return {
-                'success': True,
-                'message': mock_response,
-                'tokens_used': 0
-            }
-
+        """Get response from OpenAI API"""
         try:
             # Re-initialize client if api_key changed
             if self.api_key != self.client.api_key:
