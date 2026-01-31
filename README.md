@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🤖 AI Chatbot System
 
 A modern and advanced AI chatbot system. Flask backend + React frontend + OpenAI API.
@@ -347,3 +348,6 @@ Feel free to open an issue for any questions.
 ---
 
 **⭐ Don't forget to star if you like it!**
+=======
+# ai-chatbot
+>>>>>>> f34097152bc6ff1acc331f1b79d42e47640ea66a
